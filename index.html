@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Evana 💜</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #070012, #120022, #1c0033);
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      position: relative;
+    }
+
+    .stars {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.2;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.8);
+      }
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      padding: 20px;
+    }
+
+    .main-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 5rem;
+      color: #e0b3ff;
+      text-shadow: 0 0 25px rgba(221, 160, 255, 0.8);
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #c77dff;
+      }
+      to {
+        text-shadow: 0 0 35px #e0aaff, 0 0 60px #c77dff;
+      }
+    }
+
+    .subtitle {
+      margin-top: 15px;
+      max-width: 800px;
+      font-size: 1.2rem;
+      line-height: 1.9;
+      color: #f1d9ff;
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .heart-button {
+      margin-top: 40px;
+      background: rgba(255,255,255,0.08);
+      border: 2px solid #d291ff;
+      color: white;
+      padding: 18px 40px;
+      border-radius: 50px;
+      font-size: 1rem;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: 0.4s ease;
+      box-shadow: 0 0 20px rgba(210,145,255,0.3);
+    }
+
+    .heart-button:hover {
+      transform: scale(1.08);
+      background: rgba(255,255,255,0.15);
+      box-shadow: 0 0 35px rgba(210,145,255,0.6);
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp linear forwards;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh) scale(1.8);
+        opacity: 0;
+      }
+    }
+
+    .memory-section {
+      padding: 100px 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .glass-card {
+      width: 90%;
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 35px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 28px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 0 35px rgba(0,0,0,0.3);
+      transform: translateY(50px);
+      opacity: 0;
+      transition: 1s ease;
+    }
+
+    .glass-card.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .glass-card h2 {
+      font-family: 'Great Vibes', cursive;
+      color: #f0bfff;
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .glass-card p {
+      line-height: 2;
+      color: #f5e6ff;
+      font-size: 1.05rem;
+    }
+
+    .typewriter {
+      margin-top: 60px;
+      font-size: 1.4rem;
+      border-right: 2px solid #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typing 7s steps(55, end) forwards, blink 0.7s infinite;
+      color: #ffd6ff;
+      max-width: 100%;
+    }
+
+    @keyframes typing {
+      from {
+        width: 0;
+      }
+      to {
+        width: 100%;
+      }
+    }
+
+    @keyframes blink {
+      50% {
+        border-color: transparent;
+      }
+    }
+
+    .final-section {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .love-circle {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.7rem;
+      color: #fff;
+      animation: pulse 3s infinite;
+      box-shadow: 0 0 45px rgba(215,150,255,0.5);
+      background: radial-gradient(circle, rgba(255,255,255,0.12), transparent);
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.08);
+      }
+    }
+
+    .footer-message {
+      margin-top: 40px;
+      max-width: 700px;
+      line-height: 2;
+      color: #f4dfff;
+      font-size: 1.1rem;
+    }
+
+    .music-note {
+      position: fixed;
+      font-size: 22px;
+      color: rgba(255,255,255,0.7);
+      animation: drift 10s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes drift {
+      from {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      20% {
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-120vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .scroll-text {
+      position: absolute;
+      bottom: 30px;
+      color: rgba(255,255,255,0.6);
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%,100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(10px);
+      }
+    }
+
+    @media(max-width:768px) {
+      .main-title {
+        font-size: 3.5rem;
+      }
+
+      .subtitle {
+        font-size: 1rem;
+      }
+
+      .glass-card h2 {
+        font-size: 2.3rem;
+      }
+
+      .typewriter {
+        white-space: normal;
+        border-right: none;
+        animation: fadeIn 2s ease forwards;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<section class="hero">
+  <h1 class="main-title">I Miss You, Evana</h1>
+
+  <p class="subtitle">
+    Some nights feel too quiet without you. 
+    I keep thinking about your voice, your energy, your presence, and the way you somehow make everything feel calmer just by existing. 
+    So I made this little universe for you — because even when you're far away, my heart keeps finding its way back to you.
+  </p>
+
+  <button class="heart-button" onclick="launchLove()">Press My Heart 💜</button>
+
+  <div class="typewriter">
+    Every song, every night sky, every soft moment somehow reminds me of you.
+  </div>
+
+  <div class="scroll-text">scroll slowly ↓</div>
+</section>
+
+<section class="memory-section">
+
+  <div class="glass-card">
+    <h2>Your Soul</h2>
+    <p>
+      You have this rare softness about you that the world barely deserves. 
+      Even when you're quiet, your presence speaks. 
+      There’s comfort in you. Peace in you. A kind of warmth that reaches people without trying.
+      
+      And honestly? I think one of the most beautiful things about you is how deeply human you are. 
+      You're gentle, thoughtful, introverted, caring, and somehow still incredibly strong.
+    </p>
+  </div>
+
+  <div class="glass-card">
+    <h2>The Way You Changed Me</h2>
+    <p>
+      Loving you changed something in me.
+      You make me want to become softer, kinder, calmer, more patient, more disciplined — just better.
+      
+      You probably don't even realise how much light you've brought into my life simply by existing in it.
+      Some people enter your life loudly.
+      You entered mine quietly... and became one of the most important parts of it.
+    </p>
+  </div>
+
+  <div class="glass-card">
+    <h2>Distance</h2>
+    <p>
+      Missing you is strange.
+      It shows up in random moments.
+      In songs.
+      In late nights.
+      In silence.
+      In tiny things that suddenly remind me of you.
+      
+      But even missing you feels beautiful somehow, because it reminds me how deeply I care about you.
+      And no distance could ever make your place in my heart smaller.
+    </p>
+  </div>
+
+</section>
+
+<section class="final-section">
+
+  <div class="love-circle">
+    Forever Us
+  </div>
+
+  <p class="footer-message">
+    If you ever feel alone, read this again and remember:
+    somewhere out there is a boy whose heart still races when he thinks about you.
+    A boy who notices the little things about you.
+    A boy who misses you more than words can explain.
+    
+    And no matter how chaotic life gets...
+    he'll always have a soft place in his heart reserved only for you.
+    
+    I love you, Evana 💜
+  </p>
+
+</section>
+
+<script>
+
+  const starsContainer = document.getElementById('stars');
+
+  for (let i = 0; i < 180; i++) {
+    const star = document.createElement('div');
+    star.classList.add('star');
+    star.style.left = Math.random() * 100 + 'vw';
+    star.style.top = Math.random() * 100 + 'vh';
+    star.style.animationDelay = Math.random() * 3 + 's';
+    star.style.opacity = Math.random();
+    starsContainer.appendChild(star);
+  }
+
+  function createFloatingHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('floating-heart');
+
+    const hearts = ['💜', '✨', '💖', '🌙', '🫶'];
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+    heart.style.fontSize = (15 + Math.random() * 30) + 'px';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 10000);
+  }
+
+  setInterval(createFloatingHeart, 500);
+
+  function launchLove() {
+    for (let i = 0; i < 40; i++) {
+      setTimeout(createFloatingHeart, i * 100);
+    }
+
+    alert('No matter where you are... my heart still finds you 💜');
+  }
+
+  const cards = document.querySelectorAll('.glass-card');
+
+  window.addEventListener('scroll', () => {
+    cards.forEach(card => {
+      const cardTop = card.getBoundingClientRect().top;
+
+      if (cardTop < window.innerHeight - 100) {
+        card.classList.add('show');
+      }
+    });
+  });
+
+  function createMusicNote() {
+    const note = document.createElement('div');
+    note.classList.add('music-note');
+
+    const notes = ['♫', '♪', '♬'];
+    note.innerHTML = notes[Math.floor(Math.random() * notes.length)];
+
+    note.style.left = Math.random() * 100 + 'vw';
+    note.style.animationDuration = (8 + Math.random() * 6) + 's';
+
+    document.body.appendChild(note);
+
+    setTimeout(() => {
+      note.remove();
+    }, 14000);
+  }
+
+  setInterval(createMusicNote, 2500);
+
+</script>
+
+</body>
+</html>
